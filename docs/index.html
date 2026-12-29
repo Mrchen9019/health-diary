@@ -3,144 +3,132 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google.com; connect-src 'self' https://*.googleapis.com; base-uri 'none'; form-action 'self'">
 <title>健康日記</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="記錄每天的飲水、體重和運動">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="description" content="記錄每天的飲水、飲食、體重和運動">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png?v=3">
 <meta name="apple-mobile-web-app-title" content="健康日記"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1a22" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#f6f0df" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1b221a" media="(prefers-color-scheme:dark)">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a22);--ink:light-dark(#10222d,#eaf4f8);--mute:light-dark(#4d626e,#a3b8c3);--line:light-dark(#d5dfe4,#29404d);--water:light-dark(#0873b0,#0b6ba3);--deep:light-dark(#075c8d,#084f79);--yellow:light-dark(#ffd33d,#eebf2b);--coral:light-dark(#ff7352,#f2694a);--dark:#14202a;
---c-water:light-dark(#0873b0,#3aa0dc);--c-kg:light-dark(#a87900,#e3b52c);--c-ex:light-dark(#dc4b29,#ff7d5e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:22px;line-height:1.2}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px}
-button{cursor:pointer;border:0;background:none;padding:0 14px;font-weight:600}
-input,select{width:100%;border:1.5px solid var(--line);background:var(--bg);padding:0 12px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-label{display:block;font-size:14px;font-weight:600}
-[hidden]{display:none!important}
+/* 自然手帳：點點紙、苔綠、陶土、赭黃。標題用霞鶩文楷（只含用到的字） */
+@font-face{font-family:WenKai;src:url(wenkai.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--paper:light-dark(#f6f0df,#1b221a);--dot:light-dark(#ddd2b4,#2c362a);--card:light-dark(#fffcf3,#252e23);--ink:light-dark(#2e3a2b,#eef0e2);--mute:light-dark(#626a54,#aab39b);--line:light-dark(#dfd6bd,#3b4637);
+--leaf:light-dark(#7da35c,#8bb068);--moss:light-dark(#44673a,#a9cb87);--pot:light-dark(#b9653f,#b7683f);--btn:light-dark(#44673a,#a9cb87);--onbtn:light-dark(#fffcf3,#1b221a);--soft:light-dark(#e6ebd2,#364231);
+--c-water:light-dark(#3f7f92,#74b4c6);--c-kg:light-dark(#94701c,#d9b453);--c-ex:light-dark(#b9572f,#e58a5f);--c-food:light-dark(#5b7f3c,#95bd6d)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper) radial-gradient(var(--dot) 1.2px,transparent 1.4px) 0 0/22px 22px;color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip;padding-bottom:calc(6.2rem + env(safe-area-inset-bottom))}
+h1,h2,.fig,nav,button,label,.hand{font-family:WenKai,"Kaiti TC","BiauKai",system-ui,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}h1{font-size:1.35rem}h2{font-size:1.3rem;line-height:1.3}em{font-style:normal}
+.in{max-width:760px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select{font-size:1.06rem;color:inherit;min-height:3.05rem;border-radius:14px}
+button{cursor:pointer;border:0;background:none;padding:0 1rem;font-weight:700}button:disabled{opacity:.3}
+input,select{width:100%;border:1.5px solid var(--line);background:var(--card);padding:0 .8rem;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+label{display:block;font-size:1rem;font-weight:700}
+.fill{background:var(--btn);color:var(--onbtn)}.soft{background:var(--soft);color:var(--moss)}.out{border:1.5px solid var(--moss);color:var(--moss)}
+:focus-visible{outline:3px solid var(--c-water);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.1rem 1.15rem;margin-top:14px}
+.empty,.fine{color:var(--mute)}.fine{font-size:.9rem;margin-top:.7rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:6px}#sync{font-size:.95rem;color:var(--mute);padding:0 .2rem}
+#status{color:var(--c-ex);padding-bottom:6px}
+#dates .in{display:flex;align-items:center;justify-content:center;gap:2px}#prev,#next{font-size:1.7rem;padding:0 .7rem;flex:none;color:var(--moss)}
+#dates label{position:relative;font-size:1.14rem;line-height:3.05rem;text-align:center;cursor:pointer;flex:0 1 auto;white-space:nowrap}#dates input{position:absolute;inset:0;opacity:0;cursor:pointer}#dates label:focus-within{outline:3px solid var(--c-water);border-radius:10px}
+#toToday{display:block;margin:0 auto;color:var(--moss);text-decoration:underline;text-underline-offset:5px;min-height:2.6rem}
 </style></head><body>
+<header><div class="in"><div class="top"><h1>健康日記</h1><button id="sync"></button></div><p id="status" role="status" hidden></p></div>
+<div id="dates"><div class="in"><button id="prev" aria-label="前一天">‹</button><label><span id="dayName"></span><input type="date" id="pick" aria-label="選擇日期"></label><button id="next" aria-label="後一天">›</button></div><button id="toToday" hidden>回到今天</button></div></header>
+<main class="in">
 
 <style>
-header{padding-top:env(safe-area-inset-top)}#more{padding-bottom:env(safe-area-inset-bottom)}#sync{font-size:14px;min-height:44px;padding:0 10px;color:var(--mute)}
-.acc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}.acc p{flex:1 1 220px}
-header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding-block:8px}
-header h1{margin-right:auto}
-.nav{display:flex;align-items:center}.nav button{padding:0 12px;font-size:20px}
-.nav label{position:relative;font-size:16px;min-width:9.5em;text-align:center;line-height:44px;cursor:pointer}
-.nav input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.nav label:focus-within{outline:3px solid var(--ink);border-radius:10px}
-#toToday{font-size:15px;text-decoration:underline;text-underline-offset:4px}
-#status{font-size:14px;color:var(--mute);width:100%}
+.water{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,38%,230px);padding-bottom:1.2rem;margin-top:20px}
+.water::before{content:"";position:absolute;top:-13px;left:50%;width:118px;height:27px;margin-left:-59px;background:var(--leaf);opacity:.5;transform:rotate(-2deg)}
+.fig{font-size:2.1rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.fig small{font-size:1.05rem}
+.water .fig{font-size:clamp(3.1rem,15vw,4.8rem);line-height:1;margin-top:.5rem;color:var(--c-water)}.water p{white-space:pre-line;margin-top:.5rem;color:var(--mute)}
+.water svg{width:100%;height:auto;align-self:end;margin-top:.3rem}
+.lf,#bloom{transform:scale(0);transition:transform .9s cubic-bezier(.3,1.3,.5,1)}#stem{transition:stroke-dashoffset .9s ease}
+#cupsRow{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(4.4rem,1fr));gap:9px;margin-top:1rem}#cups{display:contents}#cupsRow button{background:var(--soft);color:var(--ink);min-height:3.7rem;padding:0 .3rem;font-weight:400}#cups b{font-size:1.3rem}
+.tiles{display:grid;gap:12px;margin-top:14px}.tile{display:grid;grid-template-columns:2.9rem minmax(0,1fr) auto;gap:.9rem;align-items:center;margin:0;padding:.95rem 1.05rem}
+.tile>svg{width:2.9rem;height:2.9rem}.tile h2{font-size:1rem;color:var(--mute);font-weight:400}.tile p{font-size:.92rem;color:var(--mute)}.tile .fig{font-size:1.75rem}
+.list li{display:grid;grid-template-columns:.7rem minmax(0,1fr) auto auto;gap:.7rem;align-items:center;border-top:1px dashed var(--line);padding:.35rem 0}.list i{width:.7rem;height:.7rem;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.list b{display:block;font-weight:600;overflow-wrap:anywhere}.list em{display:block;font-size:.88rem;color:var(--mute);overflow-wrap:anywhere}.list strong{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.list button{padding:0 .5rem;color:var(--moss)}
 </style>
-<header><div class="in"><h1>健康日記</h1><button id="sync"></button>
-<div class="nav"><button id="toToday" hidden>回今天</button><button id="prev" aria-label="前一天">‹</button><label><span id="dayName"></span><input type="date" id="pick" aria-label="選擇日期"></label><button id="next" aria-label="後一天">›</button></div>
-<p id="status" role="status" hidden></p></div></header>
-
-<style>
-.tank{position:relative;height:clamp(250px,38vh,340px);border-top:1px solid var(--line);--p:0%;overflow:hidden}
-.lay{position:absolute;inset:0;transition:clip-path .8s cubic-bezier(.3,.8,.3,1)}
-.lay{z-index:1}.lay.wet{z-index:2;background:var(--water);color:#fff;clip-path:inset(calc(100% - var(--p)) 0 0 0)}
-.wave{position:absolute;left:0;bottom:calc(var(--p) - 1px);width:200%;height:14px;color:var(--water);transition:bottom .8s cubic-bezier(.3,.8,.3,1);animation:w 7s linear infinite}
-@keyframes w{to{transform:translateX(-50%)}}
-.read{height:100%;display:flex;flex-direction:column;justify-content:center}
-.big{font-size:clamp(72px,15vw,136px);font-weight:700;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.big small{font-size:.24em;letter-spacing:0;font-weight:600;margin-left:.3em}
-.read p{font-size:18px;font-weight:600;margin-top:clamp(16px,3vw,32px)}
-.marks{position:absolute;inset:0 0 0 auto;width:110px}.marks span{position:absolute;right:0;padding-right:30px;font-size:13px;line-height:1;transform:translateY(50%);font-weight:600;white-space:nowrap}
-.marks span::after{content:"";position:absolute;right:0;top:50%;width:22px;border-top:2px solid}
-.pour{background:var(--deep);color:#fff;padding-block:14px 18px}
-.cups{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
-.cups [data-ml]{flex:1 1 64px;min-height:76px;background:#ffffff24;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px}
-.cups [data-ml]:hover{background:#ffffff3d}.cups svg{display:block}
-.own{flex:2 1 210px;display:flex;gap:8px;align-items:flex-end}.own label{flex:1}
-.own input{background:#fff;color:var(--dark);border-color:#fff}.own button{background:#fff;color:#075c8d}
-.pour :focus-visible{outline-color:#fff}
-</style>
-<main>
-<section aria-label="飲水">
-<div class="tank" id="tank"><div class="lay"><div class="in read"><div class="big"><span class="ml">0</span><small>ml</small></div><p class="goal"></p></div><div class="marks"></div></div>
-<svg class="wave" viewBox="0 0 800 14" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 14V7Q50 0 100 7T200 7T300 7T400 7T500 7T600 7T700 7T800 7V14Z"/></svg>
-<div class="lay wet" aria-hidden="true"><div class="in read"><div class="big"><span class="ml">0</span><small>ml</small></div><p class="goal"></p></div><div class="marks"></div></div></div>
-<div class="pour"><div class="in cups"><span id="cups" style="display:contents"></span><form class="own" id="fWater"><label for="ml">自訂 ml<input id="ml" type="number" inputmode="numeric" min="1" max="5000" step="1" required placeholder="例如 420"></label><button>加水</button></form></div></div>
-</section>
-
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);color:var(--dark)}
-.two section{padding:26px max(16px,4vw) 30px}.two :focus-visible{outline-color:var(--dark)}
-#kgBox{background:var(--yellow)}#exBox{background:var(--coral)}
-.two input,.two select{background:#fff;border-color:transparent;color:var(--dark);color-scheme:light}
-.two .fig{font-size:60px;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-top:10px;font-variant-numeric:tabular-nums}.fig small{font-size:20px;margin-left:6px;letter-spacing:0}
-.two p{font-weight:500}.go{background:var(--dark);color:#fff;white-space:nowrap}
-#fKg{display:flex;gap:8px;align-items:flex-end;margin-top:18px}#fKg label{flex:1}
-#types{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px}#types button{background:#ffffff47;padding:0 13px}#types button[aria-pressed=true]{background:var(--dark);color:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.row .wide{grid-column:1/-1}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:900px){.row{grid-template-columns:1fr 1fr 1.4fr auto}.row .wide{grid-column:auto}}
-</style>
-<div class="two">
-<section id="kgBox"><h2>體重</h2><div class="fig" id="kgFig">—</div><p id="kgNote"></p>
-<form id="fKg"><label for="kg">這天的體重 kg<input id="kg" type="number" inputmode="decimal" min="20" max="400" step="0.1" required></label><button class="go">儲存</button></form></section>
-<section id="exBox"><h2>運動</h2><div class="fig" id="exFig">0<small>分鐘</small></div><p id="exNote"></p>
-<div id="types" role="group" aria-label="運動種類"></div>
-<form id="fEx" class="row"><label for="min">時間（分鐘）<input id="min" type="number" inputmode="numeric" min="1" max="1440" step="1" required placeholder="30"></label><label for="kcal">消耗 kcal（可留空）<input id="kcal" type="number" inputmode="numeric" min="0" max="10000" step="1"></label><label for="note" class="wide">備註（可留空）<input id="note" maxlength="60" placeholder="例如 5 公里"></label><button class="go wide">記錄運動</button></form></section>
+<div id="v-day">
+<section class="card water" aria-label="喝水"><div><h2>喝水</h2><div class="fig" id="ml1">0</div><p id="goal"></p></div>
+<svg viewBox="0 0 220 236" aria-hidden="true"><path fill="var(--soft)" d="M22 214C6 150 30 60 104 40C176 22 222 96 206 214Z"/><path id="stem" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" fill="none" stroke="var(--moss)" stroke-width="5" stroke-linecap="round" d="M110 176C107 150 113 120 110 95C108 75 112 60 110 46"/><g id="leaves"></g>
+<g transform="translate(110 42)"><g id="bloom"><g fill="#f3c64d"><ellipse cy="-15" rx="8" ry="13"/><ellipse cy="-15" rx="8" ry="13" transform="rotate(60)"/><ellipse cy="-15" rx="8" ry="13" transform="rotate(120)"/><ellipse cy="-15" rx="8" ry="13" transform="rotate(180)"/><ellipse cy="-15" rx="8" ry="13" transform="rotate(240)"/><ellipse cy="-15" rx="8" ry="13" transform="rotate(300)"/></g><circle r="8" fill="#b9572f"/></g></g>
+<ellipse cx="110" cy="176" rx="45" ry="9" fill="#59402d"/><path fill="var(--pot)" d="M62 170H158L148 226Q147 232 141 232H79Q73 232 72 226Z"/><path fill="#00000022" d="M130 184H156L148 226Q147 232 141 232H122Z"/><path fill="var(--pot)" d="M56 168Q56 163 61 163H159Q164 163 164 168V180Q164 184 159 184H61Q56 184 56 180Z"/><path fill="#ffffff2e" d="M56 168Q56 163 61 163H159Q164 163 164 168V170H56Z"/></svg>
+<div id="cupsRow"><span id="cups"></span><button class="soft" id="goWater">自訂</button></div></section>
+<div class="tiles">
+<section class="card tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="var(--c-food)" d="M5 23H43C43 34 35 41 24 41S5 34 5 23Z"/><path fill="none" stroke="var(--c-food)" stroke-width="3" stroke-linecap="round" d="M17 16C14 12 20 10 17 6M27 16C24 12 30 10 27 6"/></svg><div><h2>飲食</h2><div class="fig" id="eatFig"></div><p id="eatNote"></p></div><button class="fill" id="goEat">記飲食</button></section>
+<section class="card tile"><svg viewBox="0 0 48 48" fill="none" stroke="var(--c-ex)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="8" r="3.5" fill="var(--c-ex)"/><path d="M13 19L22 14L29 19L36 21M27 18L22 28L31 33L29 43M22 28L18 35L8 37"/></svg><div><h2>運動</h2><div class="fig" id="exFig"></div><p id="exNote"></p></div><button class="fill" id="goEx">記運動</button></section>
+<section class="card tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="35" rx="9" fill="var(--c-kg)"/><path fill="var(--card)" d="M13 23A11 11 0 0 1 35 23Z"/><path stroke="var(--c-kg)" stroke-width="2.5" stroke-linecap="round" d="M24 22L28 15"/></svg><div><h2>體重</h2><div class="fig" id="kgFig"></div><p id="kgNote"></p></div><button class="fill" id="goKg">記體重</button></section>
+</div>
+<section class="card"><h2 id="logH"></h2><p class="empty" id="logEmpty">還是空白的一頁。先喝杯水吧。</p><ul class="list" id="log" style="margin-top:.6rem"></ul></section>
 </div>
 
 <style>
-.sec{padding-block:36px}
-#log{list-style:none;margin:12px 0 0;padding:0}
-#log li{display:grid;grid-template-columns:54px 12px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-block:6px}
-#log time{color:var(--mute);font-variant-numeric:tabular-nums}#log i{width:12px;height:12px;border-radius:50%}
-#log b{font-weight:600}#log em{font-style:normal;color:var(--mute);overflow-wrap:anywhere}#log button{padding:0 10px;font-size:15px;color:var(--mute)}
-.empty{color:var(--mute);margin-top:10px}
+.cmp{display:grid;gap:.75rem;margin-top:.9rem}.cmp div{display:grid;grid-template-columns:5.2rem minmax(0,1fr) auto;gap:.7rem;align-items:center}.cmp span{height:1.15rem;border-radius:0 9px 9px 0;background:var(--soft);overflow:hidden}.cmp span i{display:block;height:100%;border-radius:0 9px 9px 0;transition:width .6s}.cmp b{font-variant-numeric:tabular-nums;text-align:right;min-width:4.6rem}.cmp small{font-size:.85rem;font-weight:400}
+.mh{display:flex;align-items:center;gap:.8rem}.mh span{margin-left:auto;color:var(--mute)}.meal .list{margin-top:.6rem}
 </style>
-<div class="in sec"><h2 id="logH">今天的紀錄</h2><p class="empty" id="logEmpty">還沒有紀錄。點上面的杯子加第一杯水。</p><ul id="log"></ul></div>
+<div id="v-food" hidden>
+<section class="card"><h2>攝取和運動消耗</h2><div class="cmp"><div>吃進<span><i id="inB" style="background:var(--c-food)"></i></span><b><span id="inN" style="all:unset"></span> <small>大卡</small></b></div><div>運動消耗<span><i id="outB" style="background:var(--c-ex)"></i></span><b><span id="outN" style="all:unset"></span> <small>大卡</small></b></div></div>
+<p class="fine">「運動消耗」只算你記下的運動。身體平常維持運作也會用掉熱量，沒有算在裡面，所以兩個數字不能直接相減。<span id="outHint" hidden> 有運動還沒估算熱量，先記一次體重就能估。</span></p></section>
+<div id="meals"></div><p class="fine">內建食物的熱量是約略值，各店份量和做法不同，可以自己改。</p>
+</div>
 
 <style>
-.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;padding:2px}.seg button{min-height:40px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px 32px;margin-top:20px}
-.charts h3{font-size:17px}.charts p{color:var(--mute);font-size:15px;min-height:1.55em}
-.charts svg{display:block;width:100%;height:190px;margin-top:6px;touch-action:pan-y}.charts text{font-size:13px;fill:var(--mute)}
-#trend{border-top:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:4px;margin-top:14px}.seg button{flex:1;padding:0 .5rem}.seg [aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+.ch p{color:var(--mute);min-height:1.5em;margin-top:.2rem}.ch svg{display:block;width:100%;height:190px;margin-top:.4rem;touch-action:pan-y}.ch text{font-size:13px;fill:var(--mute);font-family:system-ui,sans-serif}
+.key{display:flex;gap:1.1rem;font-size:.92rem;margin-top:.4rem}.key i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.4rem}
 </style>
-<div id="trend"><div class="in sec"><div class="head"><h2>趨勢</h2><div class="seg" id="range" role="group" aria-label="期間"><button data-n="7">7 天</button><button data-n="30">30 天</button><button data-n="90">90 天</button></div></div>
-<div class="charts"><div><h3>飲水</h3><p id="tW"></p><svg id="cW" role="img" aria-label="每日飲水量長條圖"></svg></div><div><h3>體重</h3><p id="tK"></p><svg id="cK" role="img" aria-label="體重折線圖"></svg></div><div><h3>運動</h3><p id="tX"></p><svg id="cX" role="img" aria-label="每日運動分鐘長條圖"></svg></div></div></div></div>
+<div id="v-trend" hidden>
+<div class="seg" id="range" role="group" aria-label="期間"><button data-n="7">7 天</button><button data-n="30">30 天</button><button data-n="90">90 天</button></div>
+<section class="card ch"><h2>熱量</h2><p id="tF"></p><div class="key"><span><i style="background:var(--c-food)"></i>吃進</span><span><i style="background:var(--c-ex)"></i>運動消耗</span></div><svg id="cF" role="img" aria-label="每日攝取與運動消耗熱量長條圖"></svg></section>
+<section class="card ch"><h2>喝水</h2><p id="tW"></p><svg id="cW" role="img" aria-label="每日飲水量長條圖"></svg></section>
+<section class="card ch"><h2>運動</h2><p id="tX"></p><svg id="cX" role="img" aria-label="每日運動分鐘長條圖"></svg></section>
+<section class="card ch"><h2>體重</h2><p id="tK"></p><svg id="cK" role="img" aria-label="體重折線圖"></svg></section>
+</div>
 
 <style>
-#more{border-top:1px solid var(--line)}
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:16px;align-items:end}
-.fill{background:var(--ink);color:var(--bg)}.out{border:1.5px solid var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.fine{color:var(--mute);font-size:14px;margin-top:12px;max-width:68ch}
+.form{display:grid;gap:.9rem;margin-top:.8rem}.form label input,.form label select{margin-top:.25rem}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:.9rem}
+#favs li{display:flex;align-items:center;gap:1rem;border-top:1px dashed var(--line);padding:.35rem 0}#favs span{flex:1}#favs b{font-weight:600}#favs em{color:var(--mute);margin-left:.7rem}#favs button{color:var(--c-ex)}
 </style>
-<div id="more"><div class="in sec"><h2>目標與設定</h2>
-<form id="fSet" class="set"><label for="sMl">每日飲水目標 ml<input id="sMl" type="number" min="200" max="10000" step="50" required></label><label for="sMin">每日運動目標（分鐘）<input id="sMin" type="number" min="1" max="1440" step="1" required></label><label for="sKg">目標體重 kg（可留空）<input id="sKg" type="number" min="20" max="400" step="0.1"></label><label for="sCups">杯子容量 ml，用逗號分開<input id="sCups" required></label><button class="fill">儲存設定</button></form>
-<h2 style="margin-top:36px">帳號與同步</h2><div class="acc"><p id="accText"></p><button class="fill" id="login">登入或建立帳號</button><button class="out" id="logout" hidden>登出</button></div>
-<h2 style="margin-top:36px">資料與安裝</h2>
-<div class="acts"><button class="fill" id="install" hidden>安裝 App</button><button class="out" id="csv">匯出 CSV</button><button class="out" id="json">下載備份</button><button class="out" id="imp">匯入備份</button><input type="file" id="file" accept=".json,application/json" hidden></div>
-<p class="fine" id="howto"></p>
-<p class="fine">運動熱量依運動種類、時間和最近一次體重估算（MET 公式），實際消耗因人而異。2,000 ml 與 30 分鐘只是預設值，請依自己的狀況調整；有腎臟或心臟疾病的人，飲水量請依醫師指示。</p></div></div>
+<div id="v-set" hidden>
+<section class="card"><h2>字的大小</h2><div class="seg" id="size" role="group" aria-label="字的大小"><button data-s="17">標準</button><button data-s="19">大</button><button data-s="21">特大</button></div></section>
+<section class="card"><h2>目標</h2><form id="fSet" class="form"><label for="sMl">每天喝水 ml<input id="sMl" type="number" inputmode="numeric" min="200" max="10000" step="50" required></label><label for="sMin">每天運動（分鐘）<input id="sMin" type="number" inputmode="numeric" min="1" max="1440" step="1" required></label><label for="sKg">目標體重 kg（可留空）<input id="sKg" type="number" inputmode="decimal" min="20" max="400" step="0.1"></label><label for="sCups">杯子容量 ml，用逗號分開<input id="sCups" required></label><button class="fill">儲存目標</button></form></section>
+<section class="card"><h2>常吃的食物</h2><p class="empty" id="favEmpty">加入食物時勾選「存成常吃」，就會出現在這裡。</p><ul id="favs"></ul></section>
+<section class="card"><h2>帳號與同步</h2><p id="accText" style="margin-top:.4rem"></p><div class="acts"><button class="fill" id="login">登入或建立帳號</button><button class="out" id="logout" hidden>登出</button></div></section>
+<section class="card"><h2>資料</h2><div class="acts"><button class="fill" id="install" hidden>安裝 App</button><button class="out" id="csv">匯出 CSV</button><button class="out" id="json">下載備份</button><button class="out" id="imp">匯入備份</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="fine" id="howto"></p>
+<p class="fine">運動熱量依種類、時間和最近一次體重估算（MET 公式），實際消耗因人而異。喝水和運動的目標只是預設值，請依自己的狀況調整；有腎臟或心臟疾病的人，飲水量請依醫師指示。</p></section>
+</div>
 </main>
 
 <style>
-dialog{border:0;border-radius:18px;padding:22px;width:min(92vw,400px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04121ab3}
-dialog form{display:grid;gap:12px}dialog .acts{justify-content:flex-end;margin:4px 0 0}
-#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 8px 4px 18px;display:flex;align-items:center;gap:8px;min-height:48px;width:max-content;max-width:92vw;z-index:9}
-#toast button{text-decoration:underline;text-underline-offset:4px}
+#tabs{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,calc(50vw - 380px)) calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
+#tabs button{display:grid;justify-items:center;gap:1px;padding:.35rem 0;font-size:1rem;color:var(--mute);min-height:3.7rem}#tabs svg{width:1.75rem;height:1.75rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs [aria-current]{color:var(--moss);background:var(--soft)}
+dialog{border:0;border-radius:24px;padding:1.3rem 1.2rem;width:min(94vw,460px);max-height:min(88dvh,760px);background:var(--card);color:var(--ink)}dialog::backdrop{background:#141a12a8}
+dialog .acts{justify-content:flex-end}dialog .form>.fill{min-height:3.4rem}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:26px 26px 0 0;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}}
+.dh{display:flex;align-items:center;justify-content:space-between}.dh button{padding:0 .3rem;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--soft);padding:0 .95rem}.chips [aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+#cats{flex-wrap:nowrap;overflow-x:auto;margin:.8rem -1.2rem 0;padding:3px 1.2rem 8px}#cats button{flex:none}
+#foods{height:min(42dvh,340px);overflow-y:auto;margin-top:.2rem}#foods button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:start;gap:1rem;border-top:1px dashed var(--line);border-radius:0;padding:.55rem .3rem;font-family:inherit;font-weight:400}#foods b{display:block;font-weight:600}#foods em{font-size:.88rem;color:var(--mute)}#foods .empty{padding:1.2rem .3rem}
+.qty{display:flex;align-items:center;gap:.6rem}.qty b{min-width:2.6rem;text-align:center;font-size:1.3rem}.qty button{font-size:1.5rem;width:3.2rem;padding:0}.qty .hand{margin-left:auto;font-size:1.2rem;font-weight:700}
+.chk{display:flex;align-items:center;gap:.7rem;min-height:3rem}.chk input{width:1.5rem;min-height:1.5rem;height:1.5rem;accent-color:var(--btn);margin:0!important}
+#toast{position:fixed;left:50%;bottom:calc(5.9rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:16px;padding:2px 8px 2px 18px;display:flex;align-items:center;gap:8px;min-height:3.1rem;width:max-content;max-width:92vw;z-index:9}#toast button{text-decoration:underline;text-underline-offset:5px}
 </style>
-<dialog id="dlg" aria-labelledby="dT"><form id="fEdit" method="dialog"><h2 id="dT">編輯</h2>
-<label for="eT">時間<input type="time" id="eT"></label><label for="eType" id="lType">種類<select id="eType"></select></label><label for="eV"><span id="eVL"></span><input id="eV" type="number" required></label><label for="eK" id="lK">消耗 kcal<input id="eK" type="number" min="0" max="10000" step="1"></label><label for="eN" id="lN">備註<input id="eN" maxlength="60"></label>
-<div class="acts"><button type="button" class="out" id="eX">取消</button><button class="fill">儲存</button></div></form></dialog>
-<dialog id="authDlg" aria-labelledby="aT"><form id="fAuth"><h2 id="aT">登入</h2><p class="fine" style="margin:0">手機和電腦用同一個帳號登入，紀錄就會同步。</p>
-<label for="email">Email<input type="email" id="email" autocomplete="username" required></label><label for="pw">密碼（至少 6 個字）<input type="password" id="pw" autocomplete="current-password" minlength="6" required></label>
-<p id="aMsg" role="alert" hidden></p><button class="fill" id="doIn">登入</button><button type="button" class="out" id="doUp">建立新帳號</button>
-<div class="acts"><button type="button" id="forgot">忘記密碼</button><button type="button" id="aX">取消</button></div></form></dialog>
-<div id="toast" role="status" hidden><span></span><button hidden>復原</button></div>
+<nav id="tabs" aria-label="分頁"><button data-t="day"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 14C7 14 4 11 4 6C9 6 12 9 12 14ZM12 11C12 7 15 4 20 4C20 9 17 11 12 11Z"/></svg>今天</button><button data-t="food"><svg viewBox="0 0 24 24"><path d="M3 11H21C21 16.5 17 20 12 20S3 16.5 3 11ZM9 7C7.5 5.5 10 4.500 8.500 3M14 7C12.500 5.500 15 4.500 13.500 3"/></svg>飲食</button><button data-t="trend"><svg viewBox="0 0 24 24"><path d="M4 4V20H20M8 16V12M12.500 16V8M17 16V10"/></svg>趨勢</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7H13M18 7H20M4 17H6M11 17H20"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>設定</button></nav>
 
+<dialog id="dWater" aria-label="自訂水量"><form id="fWater" class="form"><div class="dh"><h2>喝了多少水</h2><button type="button" data-close>取消</button></div><label for="ml">水量 ml<input id="ml" type="number" inputmode="numeric" min="1" max="5000" step="1" required placeholder="例如 420"></label><button class="fill">加水</button></form></dialog>
+<dialog id="dKg" aria-label="記體重"><form id="fKg" class="form"><div class="dh"><h2>記體重</h2><button type="button" data-close>取消</button></div><label for="kg">體重 kg<input id="kg" type="number" inputmode="decimal" min="20" max="400" step="0.1" required></label><button class="fill">儲存</button></form></dialog>
+<dialog id="dEx" aria-label="記運動"><form id="fEx" class="form"><div class="dh"><h2>記運動</h2><button type="button" data-close>取消</button></div><div class="chips" id="types" role="group" aria-label="運動種類"></div><label for="min">時間（分鐘）<input id="min" type="number" inputmode="numeric" min="1" max="1440" step="1" required placeholder="30"></label><label for="kcal">消耗大卡（可留空，會自動估算）<input id="kcal" type="number" inputmode="numeric" min="0" max="10000" step="1"></label><label for="note">備註（可留空）<input id="note" maxlength="60" placeholder="例如 5 公里"></label><button class="fill">儲存</button></form></dialog>
+<dialog id="dFood" aria-labelledby="dfT"><div class="dh"><h2 id="dfT"></h2><button type="button" data-close>取消</button></div>
+<div id="fs1"><input id="q" type="search" placeholder="搜尋食物" aria-label="搜尋食物" style="margin-top:.7rem"><div class="chips" id="cats" role="group" aria-label="食物分類"></div><div id="foods"></div><button type="button" class="out" id="own" style="width:100%;margin-top:.7rem">自己輸入</button></div>
+<form id="fFood" class="form"><div id="fs2" class="form" hidden><label for="fn">名稱<input id="fn" maxlength="40" required></label><label for="fk">一份幾大卡<input id="fk" type="number" inputmode="numeric" min="0" max="10000" step="1" required></label><div><label for="qp">吃了幾份</label><div class="qty"><button type="button" class="soft" id="qm" aria-label="少半份">−</button><b id="qN">1</b><button type="button" class="soft" id="qp" aria-label="多半份">+</button><span class="hand" id="fTot"></span></div></div><label class="chk" id="favRow"><input type="checkbox" id="fsave">存成常吃</label><button class="fill">加入</button><button type="button" id="back">回食物清單</button></div></form></dialog>
+<dialog id="dlg" aria-labelledby="dT"><form id="fEdit" class="form"><div class="dh"><h2 id="dT">編輯</h2><button type="button" data-close>取消</button></div><label for="eMeal" id="lMeal">哪一餐<select id="eMeal"></select></label><label for="eN" id="lN"><span id="eNL"></span><input id="eN" maxlength="60"></label><label for="eType" id="lType">種類<select id="eType"></select></label><label for="eV"><span id="eVL"></span><input id="eV" type="number" inputmode="decimal" required></label><label for="eK" id="lK">消耗大卡<input id="eK" type="number" inputmode="numeric" min="0" max="10000" step="1"></label><label for="eT">時間<input type="time" id="eT"></label><button class="fill">儲存</button><button type="button" id="eDel" style="color:var(--c-ex)">刪除這筆</button></form></dialog>
+<dialog id="authDlg" aria-labelledby="aT"><form id="fAuth" class="form"><div class="dh"><h2 id="aT">登入</h2><button type="button" id="aX">取消</button></div><p class="fine" style="margin:0">手機和電腦用同一個帳號登入，紀錄就會同步。</p><label for="email">Email<input type="email" id="email" autocomplete="username" required></label><label for="pw">密碼（至少 6 個字）<input type="password" id="pw" autocomplete="current-password" minlength="6" required></label><p id="aMsg" role="alert" hidden></p><button class="fill" id="doIn">登入</button><button type="button" class="out" id="doUp">建立新帳號</button><button type="button" id="forgot">忘記密碼</button></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>復原</button></div>
 <script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body></html>

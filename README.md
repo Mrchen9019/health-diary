@@ -1,10 +1,12 @@
 # 健康日記
 
-記錄每天飲水、體重和運動的網頁 App。可以加到 iPhone 主畫面，離線也能記，登入後在手機和電腦之間同步。
+記錄每天飲水、飲食熱量、體重和運動的網頁 App。可以加到 iPhone 主畫面，離線也能記，登入後在手機和電腦之間同步。
 
 - `docs/`：App 本身，GitHub Pages 直接發布這個資料夾
 - `docs/config.js`：你的 Firebase 設定
 - `src/`：原始碼
+- `src/foods.js`：內建食物的約略熱量，可以自己增減
+- `tools/font.sh`：改了畫面文字後，重做標題字型（霞鶩文楷 LXGW WenKai TC，SIL Open Font License 1.1）
 - `firestore.rules`：資料庫規則，每個帳號只能讀寫自己的紀錄
 
 ## 1. 放上 GitHub
