@@ -1,0 +1,11 @@
+{
+  "name": "health-diary",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --format=iife --target=safari16 --outfile=docs/app.js",
+    "start": "npm run build -- --servedir=docs"
+  },
+  "dependencies": { "firebase": "13.5.1" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
